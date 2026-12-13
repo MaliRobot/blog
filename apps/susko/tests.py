@@ -283,6 +283,28 @@ class SuskoPageTests(TestCase):
         self.assertLess(content.index("Alpha"), content.index("Beta"))
         self.assertLess(content.index("Beta"), content.index("Gamma"))
 
+    def test_table_of_contents_links_to_visible_sections(self):
+        main = Section.objects.create(title="Introduction", is_main=True)
+        first = Section.objects.create(title="First memory")
+        Section.objects.create(title="Hidden memory", public=False)
+
+        response = self.client.get(self.url)
+
+        self.assertContains(
+            response, '<nav class="susko-toc" aria-label="Sadržaj stranice">'
+        )
+        self.assertContains(
+            response,
+            f'<a href="#susko-section-{main.pk}">Introduction</a>',
+            html=True,
+        )
+        self.assertContains(
+            response,
+            f'<a href="#susko-section-{first.pk}">First memory</a>',
+            html=True,
+        )
+        self.assertNotContains(response, "Hidden memory")
+
     def test_rich_text_is_not_escaped(self):
         Section.objects.create(title="Rich", text="<p><em>hello</em></p>")
 

@@ -449,6 +449,69 @@ input[type=text], input[type=email], textarea[name=message] {
     text-align: center;
     font-size: 4em;
 }
+#susko-sections {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 70ch;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+.susko-toc {
+    margin: 0 0 2em;
+    border-top: 1px solid #b0b0b0;
+    border-bottom: 1px solid #b0b0b0;
+    font-family: "Merriweather", serif;
+}
+.susko-toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    gap: 1em;
+    padding: 1em 0.25em;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.5;
+    list-style: none;
+}
+.susko-toc summary::-webkit-details-marker {
+    display: none;
+}
+.susko-toc summary::after {
+    content: "";
+    flex: 0 0 0.55em;
+    width: 0.55em;
+    height: 0.55em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-0.15em);
+    transition: transform 160ms ease;
+}
+.susko-toc details[open] > summary::after {
+    transform: rotate(225deg) translateY(-0.15em);
+}
+.susko-toc summary:focus-visible,
+.susko-toc a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+.susko-toc ol {
+    margin: 0 0 1em;
+    padding: 0 0.25em 0 1.75em;
+}
+.susko-toc li {
+    padding: 0.15em 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+.susko-toc a {
+    color: inherit;
+    text-decoration-color: #b0b0b0;
+    text-underline-offset: 0.2em;
+}
+.susko-toc a:hover {
+    text-decoration-color: currentColor;
+}
 .susko-section {
     padding-bottom: 1em;
 }
@@ -465,12 +528,16 @@ input[type=text], input[type=email], textarea[name=message] {
     text-align: center;
     border-bottom: medium double #333;
 }
-.susko-text-main {
-    font-size: 1.15em;
-}
 .susko-text,
 .susko-text * {
     font-family: "Merriweather", serif !important;
+}
+.susko-text {
+    font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+    line-height: 1.7;
+}
+.susko-text p {
+    margin: 0 0 1.15em;
 }
 .susko-text img {
     max-width: 100%;

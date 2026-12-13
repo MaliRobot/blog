@@ -11,7 +11,23 @@
             <h1 id="susko-title">Šuško</h1>
             <div class="break">~#$*&~</div>
 
-            <div class="col-xs-12 offset-sm-2 col-sm-8" id="susko-sections">
+            <div id="susko-sections">
+                {% if main_section or sections %}
+                    <nav class="susko-toc" aria-label="Sadržaj stranice">
+                        <details>
+                            <summary>Sadržaj stranice</summary>
+                            <ol>
+                                {% if main_section %}
+                                    <li><a href="#susko-section-{{ main_section.pk }}">{{ main_section.title }}</a></li>
+                                {% endif %}
+                                {% for section in sections %}
+                                    <li><a href="#susko-section-{{ section.pk }}">{{ section.title }}</a></li>
+                                {% endfor %}
+                            </ol>
+                        </details>
+                    </nav>
+                {% endif %}
+
                 {% if main_section %}
                     <section class="susko-section susko-section-main" id="susko-section-{{ main_section.pk }}">
                         <h2 class="susko-section-title susko-section-title-main">{{ main_section.title }}</h2>

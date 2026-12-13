@@ -73,8 +73,8 @@ RUN chmod +x /app/scripts/entrypoint.sh
 # Create necessary directories and set permissions
 RUN mkdir -p /app/logs /app/media /app/staticfiles && \
     groupadd -r django && \
-    useradd -r -g django django && \
-    chown -R django:django /app
+    useradd -r -m -d /home/django -g django django && \
+    chown -R django:django /app /home/django
 
 # Collect static files at build time
 # Use uv run to ensure we are in the environment
