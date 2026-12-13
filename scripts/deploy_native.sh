@@ -19,7 +19,7 @@ cd $PROJECT_DIR
 
 # 1. Pull latest code
 echo "Pulling latest changes from git..."
-git pull origin main
+git pull origin master
 
 # 2. Sync dependencies using uv
 echo "Syncing dependencies..."
