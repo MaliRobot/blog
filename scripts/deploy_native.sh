@@ -10,7 +10,7 @@
 
 set -e
 
-PROJECT_DIR="/var/django/blog"  # Adjust to your actual path
+PROJECT_DIR="/var/www/blog"  # Adjust to your actual path
 SERVICE_NAME="blog"              # Adjust to your actual systemd service name
 
 echo "Starting deployment..."
